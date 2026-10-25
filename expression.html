@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Expression · Women — Sultaris Label</title>
+    <meta name="theme-color" content="#FFFFFF">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <a href="index.html" aria-label="Sultaris Label home">
+            <!-- PICTURE PLACED HERE: Header Logo Image -->
+            <img class="logo" src="assets/sultaris.png" alt="Sultaris Label logo">
+        </a>
+        <nav class="nav" id="nav">
+            <a href="index.html">Home</a>
+            <a href="new-wave.html">New Wave · Men</a>
+            <a href="expression.html" class="active">Expression · Women</a>
+            <a href="gallery.html">Lookbook Gallery</a>
+        </nav>
+        <div style="display:flex;gap:20px;align-items:center">
+            <button class="cartbtn" onclick="toggleCart(true)" aria-label="Open shopping cart">♧<span class="count" id="count">0</span></button>
+            <button class="menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+        </div>
+    </header>
+
+    <main id="app">
+        <div class="pagehero">
+            <!-- PICTURE PLACED HERE: Expression Collection Banner Logo -->
+            <img src="assets/expression.png" alt="Expression logo">
+            <p>THE WOMEN’S COLLECTION · STYLE WITHOUT LIMITS</p>
+        </div>
+
+        <section class="section">
+            <div class="sectionintro">
+                <span class="eyebrow">Sultaris Label Collections</span>
+                <h2>Shop Expression</h2>
+                <p>Express yourself through every look, every detail, every day.</p>
+            </div>
+            <div class="products" id="ex-products"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div>
+            <!-- PICTURE PLACED HERE: Footer Brand Logo -->
+            <img src="assets/sultaris.png" alt="Sultaris Label">
+            <p>Distinctive style. Unapologetic expression. Fashion for every version of you.</p>
+        </div>
+        <div>
+            <h3>Explore</h3>
+            <a href="index.html">Home</a>
+            <a href="new-wave.html">New Wave</a>
+            <a href="expression.html">Expression</a>
+            <a href="gallery.html">Gallery</a>
+        </div>
+        <div>
+            <h3>Customer Care</h3>
+            <p>Order directly through WhatsApp.<br>Delivery and payment details confirmed with our team.</p>
+        </div>
+    </footer>
+    <div class="copyright">© <span id="year"></span> Sultaris Label. All rights reserved.</div>
+
+    <div class="shade" id="shade" onclick="toggleCart(false)"></div>
+    <aside class="drawer" id="drawer">
+        <div class="drawerhead">
+            <h2>Your Bag</h2>
+            <button onclick="toggleCart(false)">×</button>
+        </div>
+        <div class="cartitems" id="cartitems"></div>
+        <div class="cartfoot">
+            <div class="total"><span>Subtotal</span><strong id="total">₦0</strong></div>
+            <button class="btn" onclick="checkout()">Checkout on WhatsApp ↗</button>
+            <small>You'll be redirected to WhatsApp with your order details. Shipping and payment are arranged with Sultaris Label.</small>
+        </div>
+    </aside>
+
+    <div class="overlay lightbox" id="lightbox" onclick="if(event.target===this)closeLightbox()">
+        <button class="close" onclick="closeLightbox()">×</button>
+        <button class="lightnav prev" onclick="moveLight(-1)">‹</button>
+        <!-- PICTURE PLACED HERE: Lightbox Expanded Modal Image -->
+        <img id="lightimg" alt="Expanded fashion photograph">
+        <button class="lightnav next" onclick="moveLight(1)">›</button>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        document.getElementById('ex-products').innerHTML = catalog.filter(p => p.brand === 'Expression').map(generateProductCard).join('');
+    </script>
+</body>
+
+</html>
