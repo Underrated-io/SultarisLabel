@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lookbook Gallery — Sultaris Label</title><meta name="theme-color" content="#FFFFFF"><link rel="stylesheet" href="style.css"></head>
+<body>
+<main id="app">
+<div class="gslide" id="gslide" aria-label="Lookbook slideshow">
+  <div class="gcap"><span class="eyebrow" id="gk"></span><h2 id="gt"></h2></div>
+  <div class="arrows"><button id="gprev" aria-label="Previous">‹</button><button id="gnext" aria-label="Next">›</button></div>
+  <div class="dots" id="gdots"></div><div class="gprog" id="gprog"></div>
+</div>
+<section class="section">
+  <div class="sectionintro"><span class="eyebrow">The Sultaris Lookbook</span><h2>Collections</h2><p>Choose a group to explore, or browse everything.</p></div>
+  <div class="colgrid" id="colgrid"></div>
+  <div class="chips" id="chips"></div>
+  <div class="masonry" id="masonry"></div>
+</section>
+</main>
+<script src="main.js"></script>
+<script>
+const cname = k => (COLLECTIONS.find(c => c.key === k) || {}).name || '';
+/* slideshow: campaign shots, auto-advances, pauses on hover */
+const S = GALLERY.filter(g => g.col.endsWith('campaign'));
+const box = $('gslide');
+S.forEach((g, i) => box.insertAdjacentHTML('afterbegin', `<div class="sl"><img src="${g.src}" alt="${g.title}"></div>`));
+const sl = [...box.querySelectorAll('.sl')].reverse();
+$('gdots').innerHTML = S.map((_, i) => `<button aria-label="Slide ${i + 1}" onclick="go(${i});event.stopPropagation()"></button>`).join('');
+let si = 0, timer;
+function go(i) {
+  si = (i + S.length) % S.length;
+  sl.forEach((s, j) => s.classList.toggle('on', j === si));
+  [...$('gdots').children].forEach((d, j) => d.classList.toggle('on', j === si));
+  $('gk').textContent = cname(S[si].col); $('gt').textContent = S[si].title;
+  const p = $('gprog'); p.classList.remove('run'); void p.offsetWidth; p.classList.add('run');
+  clearTimeout(timer); timer = setTimeout(() => go(si + 1), 5000);
+}
+$('gprev').onclick = e => { e.stopPropagation(); go(si - 1); };
+$('gnext').onclick = e => { e.stopPropagation(); go(si + 1); };
+box.onclick = () => openLightSet(S, si);
+box.onmouseenter = () => { clearTimeout(timer); $('gprog').classList.remove('run'); };
+box.onmouseleave = () => go(si);
+go(0);
+/* collections + filter + masonry */
+let cur = 'all';
+$('colgrid').innerHTML = COLLECTIONS.map(c => `<button class="colcard" onclick="filt('${c.key}');document.getElementById('chips').scrollIntoView({behavior:'smooth'})"><img loading="lazy" src="${c.cover}" alt="${c.name}"><span>${c.name}<small>${GALLERY.filter(g => g.col === c.key).length} photos</small></span></button>`).join('');
+$('chips').innerHTML = [{key:'all', name:'All'}, ...COLLECTIONS].map(c => `<button class="chip" data-k="${c.key}" onclick="filt('${c.key}')">${c.name}<sup>${c.key === 'all' ? GALLERY.length : GALLERY.filter(g => g.col === c.key).length}</sup></button>`).join('');
+$('masonry').innerHTML = GALLERY.map((g, i) => `<button data-c="${g.col}" onclick="openFiltered(${i})"><img loading="lazy" src="${g.src}" alt="${g.title}"><span>${g.title}</span></button>`).join('');
+function visible() { return GALLERY.filter(g => cur === 'all' || g.col === cur); }
+function filt(k) {
+  cur = k;
+  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.k === k));
+  document.querySelectorAll('#masonry button').forEach(b => b.classList.toggle('hide', k !== 'all' && b.dataset.c !== k));
+}
+function openFiltered(i) { const v = visible(); openLightSet(v.map(g => ({src: g.src, title: g.title})), v.indexOf(GALLERY[i])); }
+filt('all');
+</script>
+</body></html>
