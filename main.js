@@ -21,10 +21,10 @@ const catalog = [
   {id:'nw03',name:'New Wave - The Ultimate Wave',brand:'New Wave',price:40000,images:[photos.male3,photos.male3_alt],tag:'NEW',type:'tee'},
   {id:'nw04',name:'New Wave White Tee',brand:'New Wave',price:35000,images:[photos.male4,photos.male4_alt],tag:'NEW',type:'tee'},
   {id:'nw05',name:'New Wave Joggers',brand:'New Wave',price:20000,images:[photos.male5],tag:'NEW',type:'jogger'},
-  {id:'ex01',name:'Expression - 1',brand:'Expression',price:45000,images:[photos.female1,photos.female1_alt],tag:'NEW',type:'top'},
+  {id:'ex01',name:'Expression - 1',brand:'Expression',price:40000,images:[photos.female1,photos.female1_alt],tag:'NEW',type:'top'},
   {id:'ex02',name:'Expression - Jort',brand:'Expression',price:18000,images:[photos.female2,photos.female2_alt],tag:'NEW',type:'jort'},
-  {id:'ex03',name:'Expression - Ivory Muse',brand:'Expression',price:45000,images:[photos.female3,photos.female3_alt],tag:'NEW',type:'top'},
-  {id:'ex04',name:'Expression - Royal Instinct',brand:'Expression',price:45000,images:[photos.female4,photos.female4_alt],tag:'NEW',type:'top'},
+  {id:'ex03',name:'Expression - Ivory Muse',brand:'Expression',price:40000,images:[photos.female3,photos.female3_alt],tag:'NEW',type:'top'},
+  {id:'ex04',name:'Expression - Royal Instinct',brand:'Expression',price:40000,images:[photos.female4,photos.female4_alt],tag:'NEW',type:'top'},
   {id:'ex05',name:'Expression - Joggers',brand:'Expression',price:20000,images:[photos.female5],tag:'NEW',type:'pant'}
 ];
 // Lookbook groups
